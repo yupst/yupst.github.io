@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-page site maker with a single HTML export | yupst</title>
+<meta name="description" content="Fill in a short form, pick one of three layouts and download your landing page as one clean HTML file. Runs in your browser, no account.">
+<link rel="canonical" href="https://yupst.github.io/">
+<meta property="og:title" content="Make a one-page site">
+<meta property="og:description" content="Fill in a form, pick a layout, download one HTML file.">
+<meta property="og:url" content="https://yupst.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231d3557' d='M5 2h16l6 6v22H5z'/%3E%3Cpath d='M10 18l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Make a one-page site</h1>
+<div class="acts"><button type="button" id="save">Download HTML</button><button type="button" id="copy">Copy HTML</button></div>
+<div id="msg" role="status"></div></header>
+<main>
+<form id="form" autocomplete="off">
+  <fieldset class="lay" id="layouts"><legend>Layout</legend>
+    <label><input type="radio" name="layout" value="poster" checked><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M0 0h60v32H0z" class="a"/><path d="M5 14h40v5H5zM5 21h28v5H5z" class="w"/><path d="M5 36h22v2H5zM33 36h22v2H33z" class="k"/></svg><span>Poster</span></label>
+    <label><input type="radio" name="layout" value="split"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M30 0h30v44H30z" class="a"/><path d="M5 8h20v4H5zM5 14h14v4H5zM5 24h20v1H5zM5 30h20v1H5zM5 36h20v1H5z" class="k"/></svg><span>Split</span></label>
+    <label><input type="radio" name="layout" value="letter"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M0 0h60v3H0zM17 30h1v8h-1z" class="a"/><path d="M17 10h20v3H17zM17 17h26v1H17zM17 20h26v1H17zM17 23h22v1H17zM21 31h20v1H21zM21 35h18v1H21z" class="k"/></svg><span>Letter</span></label></fieldset>
+  <div class="two"><div><label for="accent">Main colour</label><input type="color" id="accent" value="#1746a2"></div><div><label for="lang">Language code</label><input id="lang" value="en" maxlength="20"></div></div>
+  <label for="name">Name</label><input id="name" maxlength="60">
+  <label for="headline">Headline</label><textarea id="headline" rows="2" maxlength="140"></textarea>
+  <label for="intro">Introduction</label><textarea id="intro" rows="3" maxlength="500"></textarea>
+  <div class="two"><div><label for="button">Button text</label><input id="button" maxlength="40"></div><div><label for="buttonLink">Button link or email</label><input id="buttonLink" maxlength="2000" spellcheck="false" autocapitalize="off"></div></div>
+  <div class="two"><div><label for="second">Second link text</label><input id="second" maxlength="40"></div><div><label for="secondLink">Second link or email</label><input id="secondLink" maxlength="2000" spellcheck="false" autocapitalize="off"></div></div>
+  <fieldset><legend>Points</legend><div id="points"></div><button type="button" id="add">Add a point</button></fieldset>
+  <label for="about">More detail</label><textarea id="about" rows="5" maxlength="4000" aria-describedby="abh"></textarea><p class="hint" id="abh">Leave an empty line between paragraphs.</p>
+  <label for="file">Picture</label><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="imh"><p class="hint" id="imh">Up to 1.5 MB. It is stored inside the HTML file.</p>
+  <div id="imgrow" hidden><label for="alt">Describe the picture for people who can't see it</label><input id="alt" maxlength="200"><button type="button" id="drop">Remove picture</button></div>
+  <label for="footer">Footer line</label><input id="footer" maxlength="200">
+  <div class="acts end"><button type="button" id="blank">Clear the form</button></div>
+  <p class="hint">Your draft stays in this browser. Pictures are not kept after you close the page.</p>
+</form>
+<section class="view" aria-label="Preview">
+  <div class="bar"><fieldset id="sizes"><legend class="vh">Preview size</legend><label><input type="radio" name="size" value="1200" checked> Desktop</label><label><input type="radio" name="size" value="390"> Phone</label></fieldset><span id="weight"></span></div>
+  <div id="stage"><iframe id="frame" title="Page preview" sandbox=""></iframe></div>
+  <p class="hint">Links are switched off in the preview. They work in the downloaded file.</p>
+</section>
+</main>
+<footer><p>To put the page online, upload the file to any static host as <code>index.html</code>. The page has no scripts, tracking or outside files.</p><p>Open source under MIT. <a href="https://github.com/yupst/yupst.github.io">Code and issues on GitHub</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
