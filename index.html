@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://yupst.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231d3557' d='M5 2h16l6 6v22H5z'/%3E%3Cpath d='M10 18l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>yupst</strong> <span>Fill in a short form and download a finished one-page website.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/yupst/yupst.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header><h1>Make a one-page site</h1>
 <div class="acts"><button type="button" id="save">Download HTML</button><button type="button" id="copy">Copy HTML</button></div>
 <div id="msg" role="status"></div></header>
@@ -42,6 +50,35 @@
   <p class="hint">Links are switched off in the preview. They work in the downloaded file.</p>
 </section>
 </main>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is a one-page website?</h2><div>
+<p class="gd-lead">Not every business or event needs a menu and ten pages. Often one page is enough: who you are, what you offer, when and where, and one button to get in touch. It is quick to read on a phone and there’s little to keep up to date.</p>
+<p>Fill in the form and watch the page appear beside it. Choose one of three layouts and a color. When you’re happy, download a single HTML file. That file is your whole website, with the design and the picture inside it, and you can put it on almost any web host.</p>
+<h3>Who it’s for</h3>
+<ul><li>Workshops, clubs and local events</li><li>Freelancers who need a page by tomorrow</li><li>People who don’t want a monthly website bill</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Choose a layout</h3><p>Poster is bold, Split has room for a picture and Letter is quiet and text-led.</p></li>
+<li><h3>Fill in the words</h3><p>Write a headline, a short introduction and one clear button.</p></li>
+<li><h3>Check both previews</h3><p>Switch between desktop and phone.</p></li>
+<li><h3>Download and upload</h3><p>Name the file <code>index.html</code> and put it on your web host.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>A Saturday repair workshop</h3><p class="gd-l">You enter</p><pre tabindex="0">Headline: Fix your own bike on Saturday
+Button: Ask a question, hello@example.com
+Point: Every Saturday, 10am to 2pm</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">example-bike-workshop.html
+A full-color poster page with one button that opens an email</pre></div>
+<div class="gd-ex"><h3>Text you can always read</h3><p class="gd-l">You enter</p><pre tabindex="0">Main color: #1746a2 (blue)
+Main color: #ffd23f (yellow)</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Blue gets white button text
+Yellow gets black button text</pre><p>The page chooses whichever is easier to read on your color.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Where can I put the file?</h3>
+<p>Any web host that accepts HTML files. GitHub Pages is one free choice: name the file index.html and add it to a repository.</p>
+<h3>Can I add a contact form?</h3>
+<p>No. The button can open an email or link to a form you’ve made somewhere else.</p>
+<h3>Can I change it later?</h3>
+<p>Your draft stays in this browser, apart from the picture. Open the page again, edit it and download a new file.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>To put the page online, upload the file to any static host as <code>index.html</code>. The page has no scripts, tracking or outside files.</p><p>Open source under MIT. <a href="https://github.com/yupst/yupst.github.io">Code and issues on GitHub</a></p></footer>
 <script type="module" src="app.js"></script>
 </body>
